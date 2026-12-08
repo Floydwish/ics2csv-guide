@@ -1,6 +1,6 @@
 # ICS to CSV Guide
 
-A simple, practical guide to turning `.ics` calendar exports from **Google Calendar**, **Microsoft Outlook**, and **Apple Calendar** into clean Excel or Google Sheets spreadsheets — with repeating meetings expanded and total hours calculated automatically.
+A simple, practical guide to turning `.ics` calendar exports from **Google Calendar**, **Microsoft Outlook**, and **Apple Calendar** into clean Excel or Google Sheets spreadsheets — with repeating meetings expanded, canceled events skipped, and total hours calculated automatically.
 
 **Free Online Tool:** [ICS to CSV Converter (`ics2csv.com`)](https://ics2csv.com/) — 100% free, no sign-up, runs privately inside your browser with zero file uploads.
 
@@ -25,18 +25,19 @@ A simple, practical guide to turning `.ics` calendar exports from **Google Calen
 
 ## 2. Why Simple Converters Often Break in Excel
 
-When moving calendar schedules into spreadsheets for timesheets, invoicing, or reporting, basic converters commonly run into four issues:
+When moving calendar schedules into spreadsheets for timesheets, invoicing, or reporting, basic converters commonly run into five issues:
 
-- **Missing repeating meetings**: Weekly or monthly series show up only once instead of listing every actual occurrence in your chosen date range (including skipped or rescheduled meetings).
+- **Missing repeating meetings or keeping canceled ones**: Weekly or monthly series show up only once instead of listing every actual occurrence, or canceled meetings still inflate your hours.
+- **Empty results on older calendar exports**: Fixed "this year only" filters hide older schedules until you hunt for dates manually.
 - **Shifted meeting times**: Events across different time zones or Daylight Saving Time changes can drift by an hour or more.
-- **Garbled characters or merged columns in Excel**: Without proper Excel-friendly encoding and regional separator support (comma for US/UK Excel, semicolon for European Excel), opening the CSV directly in Excel breaks accents, symbols, or columns.
-- **Inaccurate total hours**: All-day events (holidays, PTO, reminders) often get counted as 24 hours unless they are clearly separated and excluded from work hours by default.
+- **Broken columns or non-summable hours in Excel**: Without proper Excel-friendly encoding and regional separator/decimal formatting (comma for US/UK Excel, semicolon + comma decimals for European Excel), opening the CSV directly breaks accents, splits columns wrong, or stops Excel from summing hours.
+- **Inaccurate total hours**: All-day events (holidays, PTO, reminders) often get counted as 24 hours unless they are separated and excluded from work hours by default.
 
 ---
 
 ## 3. Convert in 3 Steps (No Upload, Instant Preview)
 
 1. Open **[https://ics2csv.com/](https://ics2csv.com/)**.
-2. Drop your `.ics` file (or click **Try a sample calendar** to preview the format right away) — conversion happens automatically in your browser.
-3. Optional: open **Filter & Options** to pick a quick date range (*This month*, *Last month*, *This year*, or custom dates), search by keyword, adjust your local time zone, or switch Excel separator format. **Events** and **Total Hours** update live (all-day events are excluded from Total Hours; overlapping events are summed together).
-4. Click **Download Excel CSV** to get the full 11-column spreadsheet ready for Microsoft Excel or Google Sheets.
+2. Drop your `.ics` file anywhere on the page (or click **Try a sample calendar** to preview the format right away) — conversion runs automatically in your browser, fits the default date range to your file, and skips canceled events automatically.
+3. Optional: adjust the visible **date range**, or open **More options** to filter by keyword, choose your local time zone, toggle repeating-event expansion, or switch to European Excel format (semicolon separator + comma decimals). **Total Hours** and event counts update live (all-day events are excluded from Total Hours; overlapping events are summed together).
+4. Click **Download Excel CSV** to get the full spreadsheet ready for Microsoft Excel or Google Sheets.
